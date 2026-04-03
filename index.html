@@ -1,0 +1,800 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Journey For You ❤️</title>
+    <style>
+        /* --- General Aesthetic Styles --- */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Georgia', serif;
+            background-color: #fffaf0;
+            background-image: linear-gradient(135deg, #fffaf0 0%, #fee2e2 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Background Bokeh Effect */
+        body::before, body::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            opacity: 0.6;
+            animation: floatBokeh 20s infinite alternate;
+        }
+        body::before { width: 400px; height: 400px; background: #fecaca; top: -100px; left: -100px; }
+        body::after { width: 350px; height: 350px; background: #ffedd5; bottom: -50px; right: -50px; animation-duration: 25s; animation-direction: alternate-reverse; }
+
+        @keyframes floatBokeh {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, 50px) scale(1.1); }
+        }
+
+        /* --- Global Screen Management --- */
+        .screen {
+            display: none; /* Hidden by default */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            position: absolute;
+            top: 0;
+            left: 0;
+            animation: fadeIn 1s ease-in-out;
+        }
+        .screen.active {
+            display: flex; /* Only the active screen is shown */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* --- Screen 1: Scratch Card --- */
+        .card-wrapper {
+            position: relative;
+            width: 350px;
+            height: 450px;
+            box-shadow: 0 10px 30px rgba(185, 28, 28, 0.2), 0 0 15px rgba(254, 202, 202, 0.5); 
+            border-radius: 15px;
+            overflow: hidden;
+            user-select: none;
+            border: 1px solid rgba(255,255,255,0.5);
+            background: white;
+        }
+
+        .revealed-content {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; flex-direction: column; align-items: center; padding: 25px; box-sizing: border-box;
+        }
+        .secret-photo { width: 100%; height: 65%; object-fit: cover; border-radius: 8px; border: 6px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.15); margin-bottom: 20px; }
+        .romantic-message { color: #991b1b; font-size: 1.15rem; line-height: 1.5; text-align: center; font-style: italic; font-weight: 500; }
+
+        #scratch-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; cursor: pointer; z-index: 20; border-radius: 15px; }
+        .scratch-prompt { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #b91c1c; z-index: 21; pointer-events: none; text-align: center; font-size: 1.2rem; font-weight: bold; animation: pulse 2s infinite; }
+        
+        /* The Next Button (Hidden initially) */
+        .next-btn {
+            margin-top: 30px;
+            padding: 12px 30px;
+            background-color: #e11d48;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-family: 'Georgia', serif;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(225, 29, 72, 0.4);
+            opacity: 0;
+            transition: opacity 0.5s, transform 0.2s;
+            pointer-events: none; /* Can't click until visible */
+            z-index: 30;
+        }
+        .next-btn.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .next-btn:active { transform: scale(0.95); }
+
+        /* --- Screen 2: Questions --- */
+        .question-container {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            width: 85%;
+            max-width: 400px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        .question-text {
+            color: #9f1239;
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+        .option-btn {
+            display: block; width: 100%; padding: 15px; margin-bottom: 15px;
+            background: white; border: 2px solid #fda4af; border-radius: 15px;
+            color: #be123c; font-size: 1.1rem; font-family: 'Georgia', serif; cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .option-btn:hover { background: #ffe4e6; transform: translateY(-2px); }
+
+        /* --- Screen 3: The Gift --- */
+        .gift-box {
+            font-size: 120px;
+            cursor: pointer;
+            animation: bounceGift 2s infinite;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2));
+            transition: transform 0.2s;
+        }
+        .gift-box:active { transform: scale(0.9); animation: none; }
+        .gift-text { color: #881337; font-size: 1.5rem; margin-top: 20px; font-weight: bold; animation: pulse 2s infinite; }
+
+        @keyframes bounceGift {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) rotate(0deg); }
+            40% { transform: translateY(-30px) rotate(-5deg); }
+            60% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        /* --- Screen 4: Love Letter --- */
+        .letter-container {
+            background: #fff;
+            width: 85%;
+            max-width: 500px;
+            padding: 40px;
+            border-radius: 5px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border: 1px solid #fecaca;
+            position: relative;
+            z-index: 50;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        /* Make it look like paper */
+        .letter-container::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: repeating-linear-gradient(transparent, transparent 28px, #fecaca 29px);
+            opacity: 0.3; pointer-events: none;
+        }
+        .letter-title { color: #e11d48; font-size: 2rem; margin-bottom: 20px; text-align: center; }
+        .letter-body { color: #4c0519; font-size: 1.2rem; line-height: 1.8; position: relative; z-index: 2; }
+        
+        /* --- Animations (Rain / Confetti) --- */
+        .falling-item {
+            position: fixed;
+            top: -50px;
+            z-index: 40;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.7; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+            100% { opacity: 0.7; transform: scale(1); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="screen-1" class="screen active">
+        <div class="card-wrapper">
+            <div class="scratch-prompt" id="prompt-text">
+                For You ❤️<br>Scratch gently...
+            </div>
+            <canvas id="scratch-canvas" width="350" height="450"></canvas>
+            <div class="revealed-content">
+                <img src="m3.jpeg" alt="Us" class="secret-photo"> <div class="romantic-message">
+                    "I miss you more than words can say."
+                </div>
+            </div>
+        </div>
+        <button class="next-btn" id="go-to-questions">There's more... Click here</button>
+    </div>
+
+    <div id="screen-2" class="screen">
+        <div class="question-container">
+            <div class="question-text" id="q-text">Loading question...</div>
+            <div id="options-container">
+                </div>
+        </div>
+    </div>
+
+    <div id="screen-3" class="screen">
+        <div class="gift-box" id="open-gift">🎁</div>
+        <div class="gift-text">Tap to open your surprise</div>
+    </div>
+
+    <div id="screen-4" class="screen">
+        <div class="letter-container">
+            <div class="letter-title">My Dearest...</div>
+            <div class="letter-body">
+                <p>From the moment I met you, my world changed. Every time I look at your photos, I'm reminded of how incredibly lucky I am to have you in my life.</p>
+                <p>I built this little page just to make you smile today, to remind you that even when we are apart, you are always on my mind and in my heart.</p>
+                <p>I love you infinitely.<br><br>Yours forever,<br>[Your Name]</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. SCREEN NAVIGATION LOGIC
+        // ==========================================
+        function showScreen(screenNumber) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('screen-' + screenNumber).classList.add('active');
+        }
+
+        // ==========================================
+        // 2. SCRATCH CARD LOGIC
+        // ==========================================
+        const canvas = document.getElementById('scratch-canvas');
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        const nextBtn = document.getElementById('go-to-questions');
+        let isDrawing = false;
+        let hasScratched = false;
+
+        // Draw the "cover"
+        ctx.fillStyle = '#fecaca'; 
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#fee2e2';
+        for (let i = 0; i < 400; i++) ctx.fillRect(Math.random() * canvas.width, Math.random() * canvas.height, 2, 2);
+        ctx.globalCompositeOperation = 'source-over';
+
+        function scratch(x, y) {
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.beginPath();
+            ctx.arc(x, y, 30, 0, 2 * Math.PI, true);
+            ctx.fill();
+
+            if (!hasScratched) {
+                document.getElementById('prompt-text').style.display = 'none';
+                hasScratched = true;
+            }
+        }
+
+        function getCoords(e) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return { x: clientX - rect.left, y: clientY - rect.top };
+        }
+
+        canvas.addEventListener('mousedown', e => { isDrawing = true; scratch(getCoords(e).x, getCoords(e).y); });
+        canvas.addEventListener('mousemove', e => { if (isDrawing) scratch(getCoords(e).x, getCoords(e).y); });
+        canvas.addEventListener('touchstart', e => { isDrawing = true; scratch(getCoords(e).x, getCoords(e).y); });
+        canvas.addEventListener('touchmove', e => { if (isDrawing) { e.preventDefault(); scratch(getCoords(e).x, getCoords(e).y); }});
+        
+        // When they lift their finger/mouse, show the next button
+        const finishScratch = () => { 
+            isDrawing = false; 
+            if(hasScratched) { nextBtn.classList.add('visible'); }
+        };
+        window.addEventListener('mouseup', finishScratch);
+        canvas.addEventListener('touchend', finishScratch);
+
+        nextBtn.addEventListener('click', () => showScreen(2));
+
+        // ==========================================
+        // 3. ROMANTIC QUESTIONS LOGIC
+        // ==========================================
+        // [ACTION REQUIRED] You can change these questions and options!
+        const questions = [
+            {
+                q: "What was I thinking the first time I saw you?",
+                options: ["'Wow, she is stunning.'", "'I need to talk to her.'", "All of the above ❤️"]
+            },
+            {
+                q: "What is my absolute favorite thing about you?",
+                options: ["Your beautiful smile", "Your kind heart", "Literally everything about you"]
+            },
+            {
+                q: "Are you ready for your surprise?",
+                options: ["Yes!", "Absolutely!", "Show me already!"]
+            }
+        ];
+
+        let currentQIndex = 0;
+        const qText = document.getElementById('q-text');
+        const optionsContainer = document.getElementById('options-container');
+
+        function loadQuestion() {
+            const currentQ = questions[currentQIndex];
+            qText.innerText = currentQ.q;
+            optionsContainer.innerHTML = ''; // Clear old buttons
+
+            currentQ.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt;
+                btn.onclick = handleAnswer; // Every answer is the "right" answer!
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function handleAnswer() {
+            currentQIndex++;
+            if (currentQIndex < questions.length) {
+                loadQuestion();
+            } else {
+                showScreen(3); // Move to gift screen
+            }
+        }
+        loadQuestion(); // Initialize first question
+
+        // ==========================================
+        // 4. SURPRISE GIFT & BOOM RAIN LOGIC
+        // ==========================================
+        const gift = document.getElementById('open-gift');
+        
+        gift.addEventListener('click', () => {
+            // Start the flower/heart rain
+            createBoomRain();
+            
+            // Hide gift, show letter after a tiny delay for dramatic effect
+            setTimeout(() => {
+                showScreen(4);
+            }, 800);
+        });
+
+        function createBoomRain() {
+            const items = ['🌸', '🌹', '💖', '✨', '🎁', '💌'];
+            
+            // Create 50 falling items
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const el = document.createElement('div');
+                    el.classList.add('falling-item');
+                    el.innerText = items[Math.floor(Math.random() * items.length)];
+                    
+                    // Random starting position
+                    el.style.left = Math.random() * 100 + 'vw';
+                    
+                    // Random size
+                    el.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                    
+                    // Random animation duration (falling speed)
+                    const duration = Math.random() * 3 + 3; // 3 to 6 seconds
+                    el.style.animationDuration = duration + 's';
+                    
+                    document.body.appendChild(el);
+                    
+                    // Clean up DOM after fall
+                    setTimeout(() => el.remove(), duration * 1000);
+                }, i * 100); // Stagger the drops
+            }
+
+            // Keep a gentle rain going indefinitely while reading the letter
+            setInterval(() => {
+                const el = document.createElement('div');
+                el.classList.add('falling-item');
+                el.innerText = items[Math.floor(Math.random() * items.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                el.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 8000);
+            }, 500);
+        }
+
+    </script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Journey For You ❤️</title>
+    <style>
+        /* --- General Aesthetic Styles --- */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Georgia', serif;
+            background-color: #fffaf0;
+            background-image: linear-gradient(135deg, #fffaf0 0%, #fee2e2 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Background Bokeh Effect */
+        body::before, body::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            opacity: 0.6;
+            animation: floatBokeh 20s infinite alternate;
+        }
+        body::before { width: 400px; height: 400px; background: #fecaca; top: -100px; left: -100px; }
+        body::after { width: 350px; height: 350px; background: #ffedd5; bottom: -50px; right: -50px; animation-duration: 25s; animation-direction: alternate-reverse; }
+
+        @keyframes floatBokeh {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, 50px) scale(1.1); }
+        }
+
+        /* --- Global Screen Management --- */
+        .screen {
+            display: none; 
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            position: absolute;
+            top: 0;
+            left: 0;
+            animation: fadeIn 1s ease-in-out;
+        }
+        .screen.active {
+            display: flex; 
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* --- Screen 1: Scratch Card --- */
+        .card-wrapper {
+            position: relative;
+            width: 350px;
+            height: 450px;
+            box-shadow: 0 10px 30px rgba(185, 28, 28, 0.2), 0 0 15px rgba(254, 202, 202, 0.5); 
+            border-radius: 15px;
+            overflow: hidden;
+            user-select: none;
+            border: 1px solid rgba(255,255,255,0.5);
+            background: white;
+        }
+
+        .revealed-content {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; flex-direction: column; align-items: center; padding: 25px; box-sizing: border-box;
+        }
+        .secret-photo { width: 100%; height: 65%; object-fit: cover; border-radius: 8px; border: 6px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.15); margin-bottom: 20px; }
+        .romantic-message { color: #991b1b; font-size: 1.15rem; line-height: 1.5; text-align: center; font-style: italic; font-weight: 500; }
+
+        #scratch-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; cursor: pointer; z-index: 20; border-radius: 15px; }
+        .scratch-prompt { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #b91c1c; z-index: 21; pointer-events: none; text-align: center; font-size: 1.2rem; font-weight: bold; animation: pulse 2s infinite; }
+        
+        .next-btn {
+            margin-top: 30px;
+            padding: 12px 30px;
+            background-color: #e11d48;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-family: 'Georgia', serif;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(225, 29, 72, 0.4);
+            opacity: 0;
+            transition: opacity 0.5s, transform 0.2s;
+            pointer-events: none; 
+            z-index: 30;
+        }
+        .next-btn.visible { opacity: 1; pointer-events: auto; }
+        .next-btn:active { transform: scale(0.95); }
+
+        /* --- Screen 2: Questions --- */
+        .question-container {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            width: 85%;
+            max-width: 400px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            /* Important so the buttons don't fly off the whole screen */
+            position: relative; 
+        }
+        .question-text {
+            color: #9f1239;
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+        
+        #options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option-btn {
+            display: block; width: 100%; padding: 15px; 
+            background: white; border: 2px solid #fda4af; border-radius: 15px;
+            color: #be123c; font-size: 1.1rem; font-family: 'Georgia', serif; cursor: pointer;
+            /* The transition makes the "runaway" movement smooth */
+            transition: transform 0.3s ease, background 0.3s ease;
+            position: relative;
+            z-index: 5;
+        }
+        /* Only apply hover effect if it's the correct button (wrong ones run away) */
+        .option-btn.correct-btn:hover { background: #ffe4e6; transform: translateY(-2px); }
+
+        /* --- Screen 3: The Gift --- */
+        .gift-box {
+            font-size: 120px;
+            cursor: pointer;
+            animation: bounceGift 2s infinite;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2));
+            transition: transform 0.2s;
+        }
+        .gift-box:active { transform: scale(0.9); animation: none; }
+        .gift-text { color: #881337; font-size: 1.5rem; margin-top: 20px; font-weight: bold; animation: pulse 2s infinite; }
+
+        @keyframes bounceGift {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) rotate(0deg); }
+            40% { transform: translateY(-30px) rotate(-5deg); }
+            60% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        /* --- Screen 4: Love Letter --- */
+        .letter-container {
+            background: #fff;
+            width: 85%;
+            max-width: 500px;
+            padding: 40px;
+            border-radius: 5px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border: 1px solid #fecaca;
+            position: relative;
+            z-index: 50;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .letter-container::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: repeating-linear-gradient(transparent, transparent 28px, #fecaca 29px);
+            opacity: 0.3; pointer-events: none;
+        }
+        .letter-title { color: #e11d48; font-size: 2rem; margin-bottom: 20px; text-align: center; }
+        .letter-body { color: #4c0519; font-size: 1.2rem; line-height: 1.8; position: relative; z-index: 2; }
+        
+        /* --- Animations (Rain) --- */
+        .falling-item {
+            position: fixed; top: -50px; z-index: 40; user-select: none; pointer-events: none;
+            animation: fall linear forwards;
+        }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+        @keyframes pulse {
+            0% { opacity: 0.7; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+            100% { opacity: 0.7; transform: scale(1); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="screen-1" class="screen active">
+        <div class="card-wrapper">
+            <div class="scratch-prompt" id="prompt-text">
+                For You ❤️<br>Scratch gently...
+            </div>
+            <canvas id="scratch-canvas" width="350" height="450"></canvas>
+            <div class="revealed-content">
+                <img src="m3.jpeg" alt="Us" class="secret-photo">
+                <div class="romantic-message">"Hey myLove,I miss you more than words can say come as soon as possible."<br>I love you preety</div>
+            </div>
+        </div>
+        <button class="next-btn" id="go-to-questions">There's more... Click here</button>
+    </div>
+
+    <div id="screen-2" class="screen">
+        <div class="question-container">
+            <div class="question-text" id="q-text">Loading question...</div>
+            <div id="options-container">
+                </div>
+        </div>
+    </div>
+
+    <div id="screen-3" class="screen">
+        <div class="gift-box" id="open-gift">🎁</div>
+        <div class="gift-text">Tap to open your surprise</div>
+    </div>
+
+    <div id="screen-4" class="screen">
+        <div class="letter-container">
+            <div class="letter-title">My Dearest...</div>
+            <div class="letter-body">
+                <p>From the day you entered my life again, again everything has been different means interest aane lga hai chijon mee acha lgta hai nd i found peace and calmness when you are with me or talkin to me.... but my love jab se aap gyii ho ghar bahoot miss krr rha mai tumhe kuch bhi kar rha hota hu tumara khayal rehta hai man me like yess break me bat hogi jldi break ho jaye nd yrrr pir classes itni dheere chlti hai like 4ghnte ki ek class ho bahot boring feel hota hai  .</p>
+                <p>And nights ki kya hi btau aapko pta hi hai kaise nikal rhi isliye bol rha jldi se aa jao mylove your boy is missing you badly, Clg se aake smjh nhi aa rha tha kya kru mummy gyi hi nhi tumari school pir mai ye krne lga isii me time chla gya,i know you also miss me badly that's why i'm making this  to remind you that even when we are apart, you are always on my mind and in my heart myLove.</p>
+                <p>I love you Miss ❤️.<br><br>Yours forever,<br>Preet</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var password = prompt("Enter the secret code 💗");
+
+        if (password !== "foryou") {
+            document.body.innerHTML =
+            "<h1 style='text-align:center;margin-top:50px;'>Access Denied 😌</h1>";
+        }
+
+        // 1. Navigation Logic
+        function showScreen(screenNumber) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('screen-' + screenNumber).classList.add('active');
+        }
+
+        // 2. Scratch Card Logic
+        const canvas = document.getElementById('scratch-canvas');
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        const nextBtn = document.getElementById('go-to-questions');
+        let isDrawing = false; let hasScratched = false;
+
+        ctx.fillStyle = '#fecaca'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#fee2e2';
+        for (let i = 0; i < 400; i++) ctx.fillRect(Math.random() * canvas.width, Math.random() * canvas.height, 2, 2);
+        ctx.globalCompositeOperation = 'source-over';
+
+        function scratch(x, y) {
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.beginPath(); ctx.arc(x, y, 50, 0, 2 * Math.PI, true); ctx.fill();
+            if (!hasScratched) { document.getElementById('prompt-text').style.display = 'none'; hasScratched = true; }
+        }
+
+        function getCoords(e) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return { x: clientX - rect.left, y: clientY - rect.top };
+        }
+
+        canvas.addEventListener('mousedown', e => { isDrawing = true; scratch(getCoords(e).x, getCoords(e).y); });
+        canvas.addEventListener('mousemove', e => { if (isDrawing) scratch(getCoords(e).x, getCoords(e).y); });
+        canvas.addEventListener('touchstart', e => { isDrawing = true; scratch(getCoords(e).x, getCoords(e).y); });
+        canvas.addEventListener('touchmove', e => { if (isDrawing) { e.preventDefault(); scratch(getCoords(e).x, getCoords(e).y); }});
+        
+        const finishScratch = () => { isDrawing = false; if(hasScratched) { nextBtn.classList.add('visible'); }};
+        window.addEventListener('mouseup', finishScratch); canvas.addEventListener('touchend', finishScratch);
+        nextBtn.addEventListener('click', () => showScreen(2));
+
+        // 3. Playful Questions Logic
+        const questions = [
+            {
+                q: "What was I thinking the first time I saw you at Metro station?",
+                options: [
+                    { text: "Wow, she looks preety.", isCorrect: false },
+                    { text: "I'm hungry.", isCorrect: false },
+                    { text: "Omg, finally she's here. ❤️", isCorrect: true }
+                ]
+            },
+            {
+                q: "Who misses who the most?",
+                options: [
+                    { text: "You miss me moree", isCorrect: false },
+                    { text: "We miss each other equally", isCorrect: false },
+                    { text: "I miss you moreee", isCorrect: true }
+                ]
+            },
+            {
+                q: "What kind of girl are you?",
+                options: [
+                    { text: "all time Irritating", isCorrect: false },
+                    { text: "girl who only know to love,nd afcourse beautiful", isCorrect: true },
+                    { text: "Crazyyyyy", isCorrect: false }
+                ]
+            }
+        ];
+
+        let currentQIndex = 0;
+        const qText = document.getElementById('q-text');
+        const optionsContainer = document.getElementById('options-container');
+
+        // Function to make the wrong buttons "run away"
+        function dodgeButton(btn) {
+            // Generate random X and Y movement between -80px and 80px
+            const randomX = (Math.random() * 160) - 80;
+            const randomY = (Math.random() * 160) - 80;
+            btn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        }
+
+        function loadQuestion() {
+            const currentQ = questions[currentQIndex];
+            qText.innerText = currentQ.q;
+            optionsContainer.innerHTML = ''; 
+
+            currentQ.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt.text;
+
+                if (opt.isCorrect) {
+                    btn.classList.add('correct-btn');
+                    btn.onclick = () => {
+                        // Reset all transforms when moving to next question
+                        currentQIndex++;
+                        if (currentQIndex < questions.length) {
+                            loadQuestion();
+                        } else {
+                            showScreen(3);
+                        }
+                    };
+                } else {
+                    // It's a WRONG option - make it dodge!
+                    btn.addEventListener('mouseover', () => dodgeButton(btn)); // For Desktop
+                    btn.addEventListener('touchstart', (e) => { // For Mobile
+                        e.preventDefault(); // Prevents them from actually clicking it before it moves
+                        dodgeButton(btn);
+                    });
+                    
+                    // Just in case they somehow manage to click it really fast
+                    btn.onclick = (e) => {
+                        e.preventDefault();
+                        dodgeButton(btn);
+                    }
+                }
+                optionsContainer.appendChild(btn);
+            });
+        }
+        loadQuestion(); 
+
+        // 4. Surprise Gift & Rain
+        const gift = document.getElementById('open-gift');
+        gift.addEventListener('click', () => {
+            createBoomRain();
+            setTimeout(() => { showScreen(4); }, 800);
+        });
+
+        function createBoomRain() {
+            const items = ['🌸', '🌹', '💖', '✨', '🎁', '💌'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const el = document.createElement('div');
+                    el.classList.add('falling-item');
+                    el.innerText = items[Math.floor(Math.random() * items.length)];
+                    el.style.left = Math.random() * 100 + 'vw';
+                    el.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                    const duration = Math.random() * 3 + 3; 
+                    el.style.animationDuration = duration + 's';
+                    document.body.appendChild(el);
+                    setTimeout(() => el.remove(), duration * 1000);
+                }, i * 100); 
+            }
+            setInterval(() => {
+                const el = document.createElement('div');
+                el.classList.add('falling-item');
+                el.innerText = items[Math.floor(Math.random() * items.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                el.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 8000);
+            }, 500);
+        }
+    </script>
+</body>
+</html>
